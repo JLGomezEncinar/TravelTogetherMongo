@@ -12,12 +12,18 @@ public class ViajesServices {
 
     public ArrayList<ViajeDTO> mostrarViajes(){
         ArrayList<ViajeDTO> viajes = new ArrayList<>();
+
         ViajeDTO viajeDTO;
         List<Viaje> viajesDAO = viajesRepo.getViajes();
         for (Viaje viaje : viajesDAO) {
             viajeDTO = new ViajeDTO();
             viajeDTO.setNombre(viaje.getNombre());
             viajeDTO.setDescripcion(viaje.getDescripcion());
+            viajeDTO.setMaxParticipantes(viaje.getMaxParticipantes());
+            viajeDTO.setFechaInicio(viaje.getFecha_inicio());
+            viajeDTO.setFechaFin(viaje.getFecha_fin());
+            viajeDTO.setTabaco(viaje.isTabaco());
+            viajeDTO.setMascota(viaje.getMascota());
             viajes.add(viajeDTO);
         }
         return viajes;

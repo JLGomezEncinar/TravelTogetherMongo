@@ -1,13 +1,16 @@
 package com.sanalberto.svp.traveltogethermongo.entities;
 
 
+import org.bson.types.ObjectId;
+
 import java.util.List;
 
 
 public class Destino {
 
 
-    private Integer id;
+    private ObjectId id;
+    private String aliasDestino;
 
     private String nombre;
 
@@ -19,12 +22,21 @@ public class Destino {
 
     private List<Recomendacion> recomendaciones;
 
-    public Integer getId() {
+
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(ObjectId id) {
         this.id = id;
+    }
+
+    public String getAliasDestino() {
+        return aliasDestino;
+    }
+
+    public void setAliasDestino(String aliasDestino) {
+        this.aliasDestino = aliasDestino;
     }
 
     public String getNombre() {

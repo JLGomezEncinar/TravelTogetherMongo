@@ -16,6 +16,7 @@ public class ViajesRepo {
         // "this.collection" se refiere al atributo de arriba
         this.collection = Connection.getDatabase()
                 .getCollection("Viaje", Viaje.class);
+
     }
 
 

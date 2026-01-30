@@ -10,6 +10,11 @@ public class Main {
         for (ViajeDTO viajeDTO :viajesServices.mostrarViajes()){
             System.out.println(viajeDTO.getNombre());
             System.out.println(viajeDTO.getDescripcion());
+            System.out.println(viajeDTO.getMaxParticipantes());
+            System.out.println(viajeDTO.getFechaInicio());
+            System.out.println(viajeDTO.getFechaFin());
+            System.out.println(viajeDTO.getTabaco());
+            System.out.println(viajeDTO.getMascota());
         }
     }
 }

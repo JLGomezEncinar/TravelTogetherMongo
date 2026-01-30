@@ -3,17 +3,17 @@ package com.sanalberto.svp.traveltogethermongo.entities;
 
 public class Etapa {
 
-    private Integer idDestino;
+    private String aliasDestino;
     private String nombreDestino;
     private String horaInicio;
     private Integer duracionMinutos;
 
-    public Integer getIdDestino() {
-        return idDestino;
+    public String getIdDestino() {
+        return aliasDestino;
     }
 
-    public void setIdDestino(Integer idDestino) {
-        this.idDestino = idDestino;
+    public void setIdDestino(String aliasDestino) {
+        this.aliasDestino = aliasDestino;
     }
 
     public String getNombreDestino() {
