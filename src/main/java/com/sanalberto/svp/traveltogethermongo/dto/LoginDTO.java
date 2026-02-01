@@ -2,7 +2,7 @@ package com.sanalberto.svp.traveltogethermongo.dto;
 
 public class LoginDTO {
     private String correo;
-    private String password;
+    private String pass;
 
     public LoginDTO() {
     }
@@ -16,10 +16,10 @@ public class LoginDTO {
     }
 
     public String getPassword() {
-        return password;
+        return pass;
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        this.pass = password;
     }
 }
