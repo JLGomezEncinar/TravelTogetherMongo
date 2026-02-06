@@ -18,19 +18,23 @@ public class CercanosRepo {
 
     public CercanosRepo() {
         MongoDatabase db = Connection.getDatabase();
-        // Obtenemos la colección indicando la clase Usuario.class
+        // Obtenemos la colección indicando la clase Destino.class
             this.collection =db.getCollection("Destino", Destino.class);
     }
 
-    public List<Destino> getViajes(CercanosDTO cercanosDTO) {
-        List<Destino> viajes;
+    public List<Destino> getCercanos(CercanosDTO cercanosDTO) {
+        List<Destino> destinos;
+        /* Búsqueda que realizamos en MongoDB para devolver los documentos que se encuentran
+        dentro de una distancia en metros de las coordenadas que le indicamos. */
         Document query = new Document("ubicacion", new Document("$near",
                 new Document("$geometry", new Document("type", "Point")
                         .append("coordinates", Arrays.asList(cercanosDTO.getLongitude(), cercanosDTO.getLatitude())))
                         .append("$maxDistance", cercanosDTO.getRadio())
         ));
-        viajes = collection.find(query).into(new ArrayList<>());
-        return viajes;
+        // Guardamos el documento obtenido en una Lista de Destinos
+        destinos = collection.find(query).into(new ArrayList<>());
+        // Devolvemos los destinos encontrados
+        return destinos;
 
     }
 }

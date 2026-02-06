@@ -16,20 +16,21 @@ public class CercanosServices {
     private CercanosRepo cercanosRepo = new CercanosRepo();
 
     public ArrayList<DestinoDTO> getCercanos(CercanosDTO cercanosDTO) {
-        ArrayList<DestinoDTO> viajes = new ArrayList<>();
 
-        DestinoDTO viajeDTO;
-        List<Destino> viajesDAO = cercanosRepo.getViajes(cercanosDTO);
-        for (Destino viaje : viajesDAO) {
-            viajeDTO = new DestinoDTO();
-            viajeDTO.setNombre(viaje.getNombre());
-            viajeDTO.setDescripcion(viaje.getDescripcion());
-            viajeDTO.setAlias_destino(viaje.getAliasDestino());
-            viajeDTO.setDificultad(viaje.getDificultad());
+        ArrayList<DestinoDTO> destinos = new ArrayList<>();
 
-            viajes.add(viajeDTO);
+        DestinoDTO destinoDTO;
+        List<Destino> destinoDAO = cercanosRepo.getCercanos(cercanosDTO);
+        for (Destino destino : destinoDAO) {
+            destinoDTO = new DestinoDTO();
+            destinoDTO.setNombre(destino.getNombre());
+            destinoDTO.setDescripcion(destino.getDescripcion());
+            destinoDTO.setAlias_destino(destino.getAliasDestino());
+            destinoDTO.setDificultad(destino.getDificultad());
+
+            destinos.add(destinoDTO);
         }
-        return viajes;
+        return destinos;
     }
 
 

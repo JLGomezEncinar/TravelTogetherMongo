@@ -3,12 +3,15 @@ package com.sanalberto.svp.traveltogethermongo.dto;
 import jakarta.ws.rs.QueryParam;
 
 public class CercanosDTO {
+    //Mapeamos cada parámetro que pasamos a una variable del DTO
+
     @QueryParam("lng")
     private Double longitude;
     @QueryParam("lat")
     private Double latitude;
     @QueryParam("radio")
     private double radio;
+// Constructores
 
     public CercanosDTO() {
     }
@@ -18,6 +21,7 @@ public class CercanosDTO {
         this.latitude = latitude;
         this.radio = radio;
     }
+// Getters y setters
 
     public Double getLongitude() {
         return longitude;

@@ -29,6 +29,7 @@ public class CercanosResource {
 
 
     @Produces(MediaType.APPLICATION_JSON)
+    //Utilizamos BeanParam para pasar un DTO mapeado y no los parámetros sueltos
     public String getCercanos(@BeanParam CercanosDTO cercanosDTO){
         String respuesta = "";
         // Crea el constructor de parseadores gson.
@@ -36,8 +37,8 @@ public class CercanosResource {
 
         // Crea el gson con la opción de indentar correctamente al generarlo.
         Gson gson = gsonBuilder.setPrettyPrinting().create();
-        List<DestinoDTO> listaViajes = cercanosServices.getCercanos(cercanosDTO);
-        respuesta = gson.toJson(listaViajes);
+        List<DestinoDTO> listaDestinos = cercanosServices.getCercanos(cercanosDTO);
+        respuesta = gson.toJson(listaDestinos);
         return respuesta;
 
     }
