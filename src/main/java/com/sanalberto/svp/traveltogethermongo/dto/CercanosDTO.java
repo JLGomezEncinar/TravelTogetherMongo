@@ -16,7 +16,7 @@ public class CercanosDTO {
     public CercanosDTO() {
     }
 
-    public CercanosDTO(Double longitude, Double latitude, int radio) {
+    public CercanosDTO(Double longitude, Double latitude, Double radio) {
         this.longitude = longitude;
         this.latitude = latitude;
         this.radio = radio;
