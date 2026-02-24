@@ -1,28 +1,27 @@
 package com.sanalberto.svp.traveltogethermongo.dto;
 
-
 public class UpdateUserDTO {
-    private String pass;
-    private String correo;
-    private String tabaco;
-    private String mascota;
+    String nombre;
+    String correo;
+    String tabaco;
+    String mascota;
 
     public UpdateUserDTO() {
     }
 
-    public UpdateUserDTO(String pass, String correo, String tabaco, String mascota) {
-        this.pass = pass;
+    public UpdateUserDTO(String nombre, String correo, String tabaco, String mascota) {
+        this.nombre = nombre;
         this.correo = correo;
         this.tabaco = tabaco;
         this.mascota = mascota;
     }
 
-    public String getPass() {
-        return pass;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setPass(String pass) {
-        this.pass = pass;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public String getCorreo() {

@@ -30,7 +30,12 @@ public class JWTFilter implements ContainerRequestFilter {
         }
         // Buscamos si hay un token y retornamos si no existe
         String authHeader = requestContext.getHeaderString(HttpHeaders.AUTHORIZATION);
-
+// MODO DESARROLLO: Si quieres saltarte el token en local
+        if ("dev-mode".equals(authHeader)) {
+            // Inyectamos un SecurityContext "fake" con un ID de prueba
+            setDummySecurityContext(requestContext, "carlos_picos");
+            return;
+        }
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             abort(requestContext, "Token no proporcionado");
             return;
@@ -87,5 +92,33 @@ public class JWTFilter implements ContainerRequestFilter {
                         .type("application/json")
                         .build()
         );
+    }
+    private void setDummySecurityContext(ContainerRequestContext context, String userId) {
+        // Obtenemos el contexto original por si necesitamos saber si es HTTPS, etc.
+        final SecurityContext currentSecurityContext = context.getSecurityContext();
+
+        context.setSecurityContext(new SecurityContext() {
+            @Override
+            public Principal getUserPrincipal() {
+                // Aquí es donde "inyectamos" el ID que usará tu servicio REST
+                return () -> userId;
+            }
+
+            @Override
+            public boolean isUserInRole(String role) {
+                // En modo dev, podrías decir que el usuario tiene todos los roles
+                return true;
+            }
+
+            @Override
+            public boolean isSecure() {
+                return currentSecurityContext.isSecure();
+            }
+
+            @Override
+            public String getAuthenticationScheme() {
+                return "DEBUG-MODE";
+            }
+        });
     }
 }

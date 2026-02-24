@@ -19,18 +19,18 @@ public class UpdateUserRepo {
     }
     public String update(UpdateUserDTO updateUserDTO, String alias) {
         String respuesta = "";
-       try {
-           collection.updateOne(Filters.eq("alias", alias), Updates.combine(
-                   Updates.set("pass", updateUserDTO.getPass()),
-                   Updates.set("correo", updateUserDTO.getCorreo()),
-                   Updates.set("tabaco", updateUserDTO.getTabaco()),
-                   Updates.set("mascota", updateUserDTO.getMascota())));
+        try {
+            collection.updateOne(Filters.eq("alias", alias), Updates.combine(
+                    Updates.set("nombre", updateUserDTO.getNombre()),
+                    Updates.set("correo", updateUserDTO.getCorreo()),
+                    Updates.set("tabaco", updateUserDTO.getTabaco()),
+                    Updates.set("mascota", updateUserDTO.getMascota())));
 
 
-           respuesta = "Usuario modificado exitosamente";
-       } catch (Exception e) {
-           respuesta = "Error al modificar usuario";
-       }
+            respuesta = "Usuario modificado exitosamente";
+        } catch (Exception e) {
+            respuesta = "Error al modificar usuario";
+        }
         return respuesta;
     }
 }
